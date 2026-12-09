@@ -1,0 +1,33 @@
+[project]
+name = "wypozyczalnia"
+version = "0.0.1"
+description = "System rezerwacji dla małej wypożyczalni samochodów (projekt zaliczeniowy)"
+requires-python = ">=3.12"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = ["docs"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "N", "S", "SIM"]
+ignore = [
+  "B008",  # FastAPI Depends() w argumentach domyślnych to standardowy wzorzec
+  "N817",  # alias RS dla ReservationStatus skraca reguły przejść
+  "N818",  # nazwy wyjątków domenowych bez sufiksu Error (NotFound, Conflict...)
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S105", "S106"]  # assert i hasła testowe są dozwolone w testach
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.coverage.run]
+source = ["app"]
+omit = ["app/seed.py"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = false
