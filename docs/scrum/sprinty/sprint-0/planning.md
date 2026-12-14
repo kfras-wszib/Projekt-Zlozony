@@ -1,7 +1,7 @@
 # Sprint 0 – Sprint Planning
 
 - **Data:** 2026-12-04 · **Obecni:** Kamil Druzgała, Karol Adamski, Szymon Kijanka, Maciej Drechny, Jakub Czapik, Konrad Frąś
-- **Okres sprintu:** od 2026-12-04 do 2026-12-11 (1 tydzień – skrócony Sprint 0)
+- **Okres sprintu:** od 2026-12-04 do 2026-12-14 (skrócony Sprint 0; pierwotnie do 11.12, koniec przesunięty na 14.12)
 - **Pojemność zespołu:** 6 osób · **Velocity z poprzedniego sprintu:** – (pierwszy sprint)
 
 ## Cel sprintu
@@ -14,7 +14,7 @@ Bramka **B1**: temat i karta projektu zatwierdzone przez prowadzącego. Przyrost
 | ID | Zadanie | Termin | Osoby |
 |---|---|---|---|
 | – | Karta projektu (`docs/01-karta-projektu.md`) | 2026-12-10 | Kamil Druzgała |
-| – | Zatwierdzenie tematu i zakresu MVP | 2026-12-11 | Kamil Druzgała, Konrad Frąś |
+| – | Zatwierdzenie tematu i zakresu MVP | 2026-12-14 | Kamil Druzgała, Konrad Frąś |
 | T-01 | Repozytorium, ochrona `main`, README z rolami, szablon PR | 2026-12-09 | Karol Adamski, Jakub Czapik |
 | T-02 | Szkielet aplikacji (warstwy, konfiguracja z `.env`, `/health`) | 2026-12-09 | Jakub Czapik |
 | T-03 | CI: ruff + pytest + pokrycie + build Docker | 2026-12-09 | Karol Adamski, Szymon Kijanka |

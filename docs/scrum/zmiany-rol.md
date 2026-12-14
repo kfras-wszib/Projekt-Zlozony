@@ -11,4 +11,5 @@
 
 | Data | Sprint | Rola | Było | Jest | Powód |
 |---|---|---|---|---|---|
-| | | | | | |
+| 2026-12-04 | S0 | Scrum Master | Jakub Czapik | Karol Adamski | Ustalenie ról w zespole na starcie Sprintu 0 – Karol przejął rolę SM |
+| 2026-12-04 | S0 | Developer | Karol Adamski | Jakub Czapik | Zamiana ról z powyższego wiersza – Jakub przeszedł do zespołu deweloperskiego |
