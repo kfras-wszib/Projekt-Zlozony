@@ -89,3 +89,10 @@ class RegisterInput(BaseModel):
     @classmethod
     def _phone(cls, v: str) -> str:
         return validate_phone(v)
+
+
+class LoginInput(BaseModel):
+    """US-02: dane formularza logowania."""
+
+    email: str = Field(min_length=3, max_length=255)
+    password: str = Field(min_length=1, max_length=72)

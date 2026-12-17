@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% from "_macros.html" import field %}
+{% block title %}Logowanie{% endblock %}
+{% block content %}
+<section class="card narrow">
+  <h1>Logowanie</h1>
+  <form method="post" action="/login" novalidate>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <input type="hidden" name="next" value="{{ next }}">
+    {{ field("email", "E-mail", form, errors, "email", attrs='autocomplete="username"') }}
+    {{ field("password", "Hasło", form, errors, "password", attrs='autocomplete="current-password"') }}
+    <button type="submit" class="btn">Zaloguj się</button>
+  </form>
+  <p>Nie masz konta? <a href="/register">Zarejestruj się</a>.</p>
+</section>
+{% endblock %}
