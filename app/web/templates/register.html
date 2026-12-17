@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% from "_macros.html" import field %}
+{% block title %}Rejestracja{% endblock %}
+{% block content %}
+<section class="card narrow">
+  <h1>Załóż konto klienta</h1>
+  <form method="post" action="/register" novalidate>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    {{ field("full_name", "Imię i nazwisko", form, errors, attrs='autocomplete="name"') }}
+    {{ field("email", "E-mail", form, errors, "email", attrs='autocomplete="email"') }}
+    {{ field("phone", "Telefon", form, errors, "tel", attrs='autocomplete="tel" placeholder="+48 600 000 000"') }}
+    {{ field("password", "Hasło (min. 8 znaków, litera i cyfra)", form, errors, "password", attrs='autocomplete="new-password"') }}
+    {{ field("password_confirm", "Powtórz hasło", form, errors, "password", attrs='autocomplete="new-password"') }}
+    <button type="submit" class="btn">Utwórz konto</button>
+  </form>
+</section>
+{% endblock %}

@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Błąd {{ code }}{% endblock %}
+{% block content %}
+<section class="card narrow">
+  <h1>{% if code == 403 %}Brak dostępu{% elif code == 404 %}Nie znaleziono{% else %}Wystąpił błąd{% endif %}</h1>
+  <p>{{ message }}</p>
+  <p><a href="/">Wróć na stronę główną</a></p>
+</section>
+{% endblock %}
