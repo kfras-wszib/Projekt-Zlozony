@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}AutoRent{% endblock %} · AutoRent</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Przejdź do treści</a>
+<header class="topbar">
+  <a class="brand" href="/">AutoRent</a>
+  <nav aria-label="Menu główne">
+    {% if user and user.role == Role.EMPLOYEE %}
+      <a href="/admin/reservations">Rezerwacje</a>
+      <a href="/admin/cars">Flota</a>
+      <a href="/admin/stats">Statystyki</a>
+    {% else %}
+      <a href="/cars">Samochody</a>
+      {% if user %}<a href="/reservations/my">Moje rezerwacje</a>{% endif %}
+    {% endif %}
+    {% if user %}
+      <a href="/profile">{{ user.full_name }} <span class="role">({{ label(user.role) }})</span></a>
+      <form method="post" action="/logout" class="inline">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <button type="submit" class="link">Wyloguj</button>
+      </form>
+    {% else %}
+      <a href="/login">Zaloguj</a>
+      <a href="/register" class="btn small">Załóż konto</a>
+    {% endif %}
+  </nav>
+</header>
+<main id="main">
+  {% for f in flashes %}
+    <div class="alert {{ f.kind }}" role="{{ 'alert' if f.kind == 'error' else 'status' }}">{{ f.message }}</div>
+  {% endfor %}
+  {% if error %}<div class="alert error" role="alert">{{ error }}</div>{% endif %}
+  {% block content %}{% endblock %}
+</main>
+<footer class="footer">AutoRent · projekt zaliczeniowy · <a href="/docs">API (OpenAPI)</a></footer>
+</body>
+</html>
