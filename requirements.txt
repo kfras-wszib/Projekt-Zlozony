@@ -1,2 +1,5 @@
 fastapi==0.165.1
 uvicorn[standard]==0.54.0
+SQLAlchemy==2.1.9
+psycopg[binary]==3.3.9
+bcrypt==5.1.0
