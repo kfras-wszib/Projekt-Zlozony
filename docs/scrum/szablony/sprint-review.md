@@ -1,6 +1,6 @@
 # Sprint N – Sprint Review
 
-- **Data:** rrrr-mm-dd (zajęcia) · **Obecni:** zespół, prowadzący, Interesariusz: …
+- **Data:** rrrr-mm-dd · **Obecni:** zespół, Interesariusz: …
 - **Cel sprintu:** … · **Osiągnięty?** tak / częściowo / nie
 - **Tag przyrostu:** `v0.N` · **Bramka:** B… zaliczona / niezaliczona
 
@@ -13,7 +13,7 @@
 ## Niezrealizowane (wracają do backlogu)
 -
 
-## Uwagi interesariusza i prowadzącego
+## Uwagi interesariusza
 -
 
 ## Zmiany w Product Backlogu po Review

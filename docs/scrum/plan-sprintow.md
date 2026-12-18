@@ -2,9 +2,10 @@
 
 6 sprintów: Sprint 0 (4.12–14.12) i Sprint 1 (14.12–18.12) skrócone, pozostałe po 2 tygodnie.
 > Zmiana: koniec Sprintu 0 przesunięty z 11.12 na 14.12 (decyzja zespołu); od Sprintu 1 data końca sprintu nie jest przesuwana (działanie z Retro S0).
+> Zmiana 18.12 (Planning S2, decyzja PO): koniec Sprintu 2 ustalony na 3.01.2027 zamiast 1.01 (Nowy Rok); koniec Sprintu 3 (MVP, B3) bez zmian – 15.01.
 Sprinty następują bezpośrednio po sobie – w dniu końca sprintu kolejno: Sprint Review → Retrospektywa → Sprint Planning następnego sprintu.
 Odbiór w tygodniach 11–12 (13.02–26.02.2027). **MVP (cały zakres Must have) działa na koniec Sprintu 3, czyli 15.01.**
-Bramki sprawdza prowadzący na Sprint Review; niezaliczona bramka → brakujące elementy na początek kolejnego sprintu.
+Bramki sprawdza zespół na Sprint Review – decyzję podejmuje PO, dowodem są pliki w repozytorium i karty w Trello (prowadzący nie uczestniczy w Review – ustalenie z prowadzącym, 18.12); niezaliczona bramka → brakujące elementy na początek kolejnego sprintu.
 Jeśli semestr jest krótszy, łączymy Sprinty 4 i 5.
 
 Pojemność: 6 osób; prognozowane velocity ok. 12–16 SP na sprint implementacyjny (weryfikowane po S1–S2).
@@ -13,8 +14,8 @@ Pojemność: 6 osób; prognozowane velocity ok. 12–16 SP na sprint implementac
 |---|---|---|---|---|---|
 | **S0** | 1 (4.12–14.12) | Zespół gotowy do pracy, temat zatwierdzony | Karta projektu, role, DoD, repozytorium z ochroną `main`, tablica, T-01–T-03 (szkielet + CI) | `v0.0` | **B1:** temat i karta projektu zatwierdzone |
 | **S1** | 2 (14.12 po Retro S0 – 18.12) | Wymagania i architektura gotowe, użytkownik może się zarejestrować i zalogować | Analiza wymagań, dokument architektury + ADR, T-04–T-06, US-01, US-02 (6 SP) – decyzja PO na Planningu 14.12: US-03 przeniesiona do S2 | `v0.1` | **B2:** analiza wymagań i architektura w `docs/` |
-| **S2** | 3–4 (18.12 po Retro S1 – 1.01) | Klient może zarezerwować wolne auto | US-03, US-08, US-04, US-05, US-06, US-09 (25 SP) | `v0.2` | – |
-| **S3** | 5–6 (1.01–15.01) | MVP: pełny cykl rezerwacji z obsługą pracownika | US-07, US-10, US-11, T-07; stabilizacja, testy integracyjne (11 SP) | `v0.3` | **B3:** cały zakres M działa (MVP) |
+| **S2** | 3–4 (18.12 po Retro S1 – 3.01) | Klient może zarezerwować wolne auto | US-03, US-08, US-04, US-05, US-06, US-09 (25 SP) | `v0.2` | – |
+| **S3** | 5–6 (3.01 po Retro S2 – 15.01) | MVP: pełny cykl rezerwacji z obsługą pracownika | US-07, US-10, US-11, T-07; stabilizacja, testy integracyjne (11 SP) | `v0.3` | **B3:** cały zakres M działa (MVP) |
 | **S4** | 7–8 (15.01–29.01) | Pełna obsługa najmu i API | US-12, US-13, US-14, US-15, US-16 (15 SP) | `v0.4` | – |
 | **S5** | 9–10 (29.01–12.02) | Produkt gotowy do odbioru | US-17, US-20, US-18, US-21, US-19 (13 SP), T-08, poprawki z Review | `v1.0` | Odbiór końcowy (13.02–26.02) |
 
