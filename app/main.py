@@ -4,6 +4,7 @@ T-05: przy starcie tworzone są tabele (User, Car, Reservation) i, jeśli włąc
 SEED_DEMO_DATA, dane demonstracyjne.
 US-01: sesja (ciasteczko podpisane SECRET_KEY), pliki statyczne, strona startowa, rejestracja.
 US-02: logowanie, wylogowanie, panel pracownika chroniony rolą.
+US-03: oferta samochodów z filtrami (/cars).
 Kolejne warstwy dochodzą w następnych zadaniach.
 """
 
@@ -19,7 +20,7 @@ from app.config import Settings
 from app.database import init_db, make_engine, make_session_factory
 from app.deps import LoginRequired
 from app.domain.errors import DomainError
-from app.web import routes_auth, routes_employee, routes_home
+from app.web import routes_auth, routes_cars, routes_employee, routes_home
 from app.web.common import render
 
 
@@ -63,6 +64,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     app.include_router(routes_home.router, include_in_schema=False)
     app.include_router(routes_auth.router, include_in_schema=False)
+    app.include_router(routes_cars.router, include_in_schema=False)
     app.include_router(routes_employee.router, include_in_schema=False)
 
     @app.get("/health", tags=["system"])
