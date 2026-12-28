@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% from "_macros.html" import field, select %}
+{% block title %}Samochody{% endblock %}
+{% block content %}
+<h1>Nasze samochody</h1>
+
+<form method="get" action="/cars" class="card filters" novalidate>
+  {{ select("category", "Kategoria", CarCategory, form, errors, required=false, empty="Wszystkie") }}
+  {{ select("transmission", "Skrzynia biegów", Transmission, form, errors, required=false, empty="Dowolna") }}
+  {{ field("max_price", "Cena maks. za dobę (zł)", form, errors, "number", required=false, attrs='min="1" step="0.01"') }}
+  <div class="actions">
+    <button type="submit" class="btn">Szukaj</button>
+    <a href="/cars" class="btn secondary">Wyczyść</a>
+  </div>
+</form>
+
+{% if not errors %}
+<p class="muted" id="cars-count">Znaleziono samochodów: <strong>{{ cars|length }}</strong></p>
+{% endif %}
+
+{% if cars %}
+<div class="grid">
+  {% for car in cars %}
+  <article class="card car">
+    <h2>{{ car.brand }} {{ car.model }}</h2>
+    <p class="muted">{{ car.year }} · {{ label(car.category) }} · {{ label(car.transmission) }} · {{ label(car.fuel_type) }} · {{ car.seats }} miejsc</p>
+    <p><strong>{{ car.daily_price|pln }}</strong> / doba</p>
+  </article>
+  {% endfor %}
+</div>
+{% elif not errors %}
+<section class="card"><p>Brak samochodów spełniających wybrane kryteria. Zmień filtry i spróbuj ponownie.</p></section>
+{% endif %}
+{% endblock %}

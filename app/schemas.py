@@ -1,10 +1,12 @@
 """Schematy danych wejściowych (Pydantic) z polskimi komunikatami walidacji (W5)."""
 
 import re
+from decimal import Decimal
 from typing import Any
 
 from pydantic import BaseModel, EmailStr, Field, ValidationError, field_validator
 
+from app.domain.enums import CarCategory, Transmission
 from app.domain.errors import ValidationFailed
 
 PHONE_RE = re.compile(r"^\+?[0-9 ]{9,15}$")
@@ -15,6 +17,7 @@ _MESSAGES = {
     "string_too_long": "Wartość jest za długa (maks. {max_length} znaków).",
     "int_parsing": "Podaj liczbę całkowitą.",
     "decimal_parsing": "Podaj poprawną kwotę.",
+    "decimal_max_places": "Podaj kwotę z maks. {decimal_places} miejscami po przecinku.",
     "greater_than": "Wartość musi być większa niż {gt}.",
     "greater_than_equal": "Wartość musi wynosić co najmniej {ge}.",
     "less_than_equal": "Wartość może wynosić maksymalnie {le}.",
@@ -96,3 +99,11 @@ class LoginInput(BaseModel):
 
     email: str = Field(min_length=3, max_length=255)
     password: str = Field(min_length=1, max_length=72)
+
+
+class CarFilterInput(BaseModel):
+    """US-03: filtry oferty (wszystkie opcjonalne)."""
+
+    category: CarCategory | None = None
+    transmission: Transmission | None = None
+    max_price: Decimal | None = Field(default=None, gt=0, le=100000, decimal_places=2)
