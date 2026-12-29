@@ -1,4 +1,6 @@
 import re
+from datetime import date
+from decimal import Decimal
 
 import pytest
 from fastapi.testclient import TestClient
@@ -6,8 +8,13 @@ from sqlalchemy.orm import Session
 
 from app.config import Settings
 from app.database import init_db, make_engine, make_session_factory
+from app.domain.enums import CarCategory, FuelType, Role, Transmission
 from app.main import create_app
+from app.models import Car, User
+from app.schemas import RegisterInput
+from app.services.auth_service import AuthService
 
+TODAY = date(2026, 12, 1)
 PASSWORD = "Haslo1234"
 
 
@@ -19,6 +26,31 @@ def session() -> Session:
     with factory() as s:
         yield s
     engine.dispose()
+
+
+def make_user(session: Session, email: str = "jan@example.com", role: Role = Role.CUSTOMER) -> User:
+    return AuthService(session).register(
+        RegisterInput(email=email, password=PASSWORD, full_name="Jan Testowy", phone="600100200"),
+        role=role,
+    )
+
+
+def make_car(session: Session, reg: str = "KR11111", price: str = "100.00", **kw) -> Car:
+    car = Car(
+        brand=kw.get("brand", "Toyota"),
+        model=kw.get("model", "Yaris"),
+        year=2022,
+        registration_number=reg,
+        category=kw.get("category", CarCategory.ECONOMY),
+        transmission=kw.get("transmission", Transmission.MANUAL),
+        fuel_type=FuelType.PETROL,
+        seats=kw.get("seats", 5),
+        daily_price=Decimal(price),
+        description="",
+    )
+    session.add(car)
+    session.commit()
+    return car
 
 
 @pytest.fixture()

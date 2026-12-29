@@ -1,6 +1,7 @@
 """Schematy danych wejściowych (Pydantic) z polskimi komunikatami walidacji (W5)."""
 
 import re
+from datetime import date
 from typing import Any
 
 from pydantic import BaseModel, EmailStr, Field, ValidationError, field_validator
@@ -96,3 +97,10 @@ class LoginInput(BaseModel):
 
     email: str = Field(min_length=3, max_length=255)
     password: str = Field(min_length=1, max_length=72)
+
+
+class ReservationInput(BaseModel):
+    car_id: int = Field(gt=0)
+    start_date: date
+    end_date: date
+    notes: str = Field(default="", max_length=500)

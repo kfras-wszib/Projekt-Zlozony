@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% from "_macros.html" import field %}
+{% block title %}{{ car.brand }} {{ car.model }}{% endblock %}
+{% block content %}
+<p><a href="/cars">← Wróć do listy</a></p>
+<div class="two-col">
+  <section class="card">
+    <h1>{{ car.brand }} {{ car.model }}</h1>
+    <dl class="specs">
+      <dt>Rok</dt><dd>{{ car.year }}</dd>
+      <dt>Kategoria</dt><dd>{{ label(car.category) }}</dd>
+      <dt>Skrzynia</dt><dd>{{ label(car.transmission) }}</dd>
+      <dt>Paliwo</dt><dd>{{ label(car.fuel_type) }}</dd>
+      <dt>Miejsca</dt><dd>{{ car.seats }}</dd>
+      <dt>Cena</dt><dd><strong>{{ car.daily_price|pln }}</strong> / doba</dd>
+    </dl>
+    {% if car.description %}<p>{{ car.description }}</p>{% endif %}
+    <p class="muted">Rabat 10% przy wynajmie od 7 dni.</p>
+  </section>
+
+  <section class="card">
+    <h2>Zarezerwuj</h2>
+    {% if user and user.role == Role.CUSTOMER %}
+      <form method="post" action="/cars/{{ car.id }}/reserve" novalidate>
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        {{ field("start_date", "Data odbioru", form, errors, "date") }}
+        {{ field("end_date", "Data zwrotu", form, errors, "date") }}
+        <div class="field{% if errors.get('notes') %} invalid{% endif %}">
+          <label for="f-notes">Uwagi (opcjonalnie)</label>
+          <textarea id="f-notes" name="notes" maxlength="500" rows="3">{{ form.get('notes','') }}</textarea>
+          {% if errors.get('notes') %}<p class="err">{{ errors.notes }}</p>{% endif %}
+        </div>
+        <button type="submit" class="btn">Zarezerwuj</button>
+      </form>
+    {% elif user %}
+      <p>Rezerwacje składają klienci. Jesteś zalogowany jako pracownik.</p>
+    {% else %}
+      <p><a href="/login?next=/cars/{{ car.id }}">Zaloguj się</a> lub <a href="/register">załóż konto</a>, aby zarezerwować.</p>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}
