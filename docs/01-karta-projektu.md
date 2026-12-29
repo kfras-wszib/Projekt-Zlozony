@@ -45,4 +45,4 @@ wiele oddziałów, opinie o autach. Pełny backlog: tablica Trello i `docs/scrum
 - Cena rezerwacji jest wyliczana automatycznie na podstawie stawki za dobę i długości najmu.
 - Aplikację można uruchomić jednym poleceniem (`docker compose up`) na czystym środowisku.
 
-**Status:** do zatwierdzenia przez klienta (Konrad Frąś) i prowadzącego na Sprint Review 11.12.2026 (bramka B1).
+**Status:** temat i zakres MVP zatwierdzone przez klienta (Konrad Frąś) 13.12.2026 – karta w Trello, PR #6. Potwierdzenie tematu przez prowadzącego (bramka B1): do odnotowania.
