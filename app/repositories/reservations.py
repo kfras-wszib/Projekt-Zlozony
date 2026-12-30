@@ -2,7 +2,7 @@ from collections.abc import Collection
 from datetime import date
 
 from sqlalchemy import func, select
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, joinedload
 
 from app.domain.enums import ReservationStatus
 from app.models import Reservation
@@ -16,6 +16,15 @@ class ReservationRepository:
         self.session.add(reservation)
         self.session.flush()
         return reservation
+
+    def list_for_user(self, user_id: int) -> list[Reservation]:
+        stmt = (
+            select(Reservation)
+            .options(joinedload(Reservation.car))
+            .where(Reservation.user_id == user_id)
+            .order_by(Reservation.start_date.desc(), Reservation.id.desc())
+        )
+        return list(self.session.scalars(stmt))
 
     def count_overlapping(
         self,

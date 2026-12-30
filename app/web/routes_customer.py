@@ -1,4 +1,4 @@
-"""HTML: strona samochodu i złożenie rezerwacji (US-05)."""
+"""HTML: strona samochodu i złożenie rezerwacji (US-05), moje rezerwacje (US-06)."""
 
 from fastapi import APIRouter, Depends, Request
 from fastapi.responses import RedirectResponse
@@ -57,5 +57,12 @@ async def reserve(
         f"Rezerwacja nr {reservation.id} została złożona i czeka na potwierdzenie. "
         f"Koszt: {reservation.total_price} zł.",
     )
-    # Docelowo /reservations/my – strona powstaje w US-06.
-    return RedirectResponse(f"/cars/{car_id}", status_code=303)
+    return RedirectResponse("/reservations/my", status_code=303)
+
+
+@router.get("/reservations/my")
+def my_reservations(
+    request: Request, user: User = Depends(customer), db: Session = Depends(get_db)
+):
+    reservations = ReservationService(db).list_for_user(user)
+    return render(request, "my_reservations.html", user=user, reservations=reservations)

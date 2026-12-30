@@ -1,4 +1,4 @@
-"""Logika biznesowa rezerwacji (US-05)."""
+"""Logika biznesowa rezerwacji: złożenie (US-05), lista klienta (US-06)."""
 
 from collections.abc import Callable
 from datetime import date
@@ -47,3 +47,6 @@ class ReservationService:
         self.reservations.add(reservation)
         self.session.commit()
         return reservation
+
+    def list_for_user(self, user: User) -> list[Reservation]:
+        return self.reservations.list_for_user(user.id)

@@ -47,6 +47,22 @@ def test_pickup_on_return_day_is_allowed(session):
     assert service.create(user, ReservationInput(car_id=car.id, start_date=d(4), end_date=d(6))).id
 
 
+def test_list_for_user_returns_only_own_newest_first(session):
+    jan, ewa = make_user(session), make_user(session, "ewa@example.com")
+    car = make_car(session)
+    service = res_service(session)
+
+    def reserve(user, start, end):
+        data = ReservationInput(car_id=car.id, start_date=d(start), end_date=d(end))
+        return service.create(user, data).id
+
+    earlier, later = reserve(jan, 1, 3), reserve(jan, 10, 12)
+    other = reserve(ewa, 5, 7)
+
+    assert [r.id for r in service.list_for_user(jan)] == [later, earlier]
+    assert [r.id for r in service.list_for_user(ewa)] == [other]
+
+
 def test_cannot_reserve_car_in_service(session):
     user, car = make_user(session), make_car(session)
     car.status = CarStatus.IN_SERVICE
