@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% from "_macros.html" import status_badge %}
+{% block title %}Moje rezerwacje{% endblock %}
+{% block content %}
+<h1>Moje rezerwacje</h1>
+{% if reservations %}
+<div class="table-wrap">
+<table>
+  <caption class="sr-only">Lista moich rezerwacji</caption>
+  <thead><tr><th>Nr</th><th>Samochód</th><th>Termin</th><th>Kwota</th><th>Status</th></tr></thead>
+  <tbody>
+  {% for r in reservations %}
+    <tr>
+      <td>{{ r.id }}</td>
+      <td>{{ r.car.brand }} {{ r.car.model }}</td>
+      <td>{{ r.start_date }} → {{ r.end_date }}</td>
+      <td>{{ r.amount_due|pln }}{% if r.late_fee > 0 %}<br><small>w tym spóźnienie {{ r.late_fee|pln }}</small>{% endif %}</td>
+      <td>{{ status_badge(r.status) }}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% else %}
+<p>Nie masz jeszcze rezerwacji. <a href="/cars">Przeglądaj samochody</a>.</p>
+{% endif %}
+{% endblock %}
