@@ -1,11 +1,11 @@
 {% extends "base.html" %}
 {% from "_macros.html" import field, select %}
-{% block title %}Nowy samochód{% endblock %}
+{% block title %}{{ 'Edycja samochodu' if car else 'Nowy samochód' }}{% endblock %}
 {% block content %}
 <p><a href="/admin/cars">← Wróć do floty</a></p>
 <section class="card">
-  <h1>Nowy samochód</h1>
-  <form method="post" action="/admin/cars/new" novalidate class="form-grid">
+  <h1>{{ 'Edycja: ' ~ car.display_name if car else 'Nowy samochód' }}</h1>
+  <form method="post" action="{{ '/admin/cars/' ~ car.id ~ '/edit' if car else '/admin/cars/new' }}" novalidate class="form-grid">
     <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
     {{ field("brand", "Marka", form, errors) }}
     {{ field("model", "Model", form, errors) }}
