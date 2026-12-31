@@ -1,15 +1,17 @@
 """Schematy danych wejściowych (Pydantic) z polskimi komunikatami walidacji (W5)."""
 
 import re
+from datetime import date
 from decimal import Decimal
 from typing import Any
 
 from pydantic import BaseModel, EmailStr, Field, ValidationError, field_validator
 
-from app.domain.enums import CarCategory, Transmission
+from app.domain.enums import CarCategory, FuelType, Transmission
 from app.domain.errors import ValidationFailed
 
 PHONE_RE = re.compile(r"^\+?[0-9 ]{9,15}$")
+REGISTRATION_RE = re.compile(r"^[A-Z]{1,3}[A-Z0-9]{3,7}$")
 
 _MESSAGES = {
     "missing": "To pole jest wymagane.",
@@ -107,3 +109,34 @@ class CarFilterInput(BaseModel):
     category: CarCategory | None = None
     transmission: Transmission | None = None
     max_price: Decimal | None = Field(default=None, gt=0, le=100000, decimal_places=2)
+
+
+class CarInput(BaseModel):
+    """US-08: dane formularza dodawania samochodu do floty (pracownik)."""
+
+    brand: str = Field(min_length=1, max_length=50)
+    model: str = Field(min_length=1, max_length=50)
+    year: int = Field(ge=1990)
+    registration_number: str
+    category: CarCategory
+    transmission: Transmission
+    fuel_type: FuelType
+    seats: int = Field(ge=2, le=9)
+    daily_price: Decimal = Field(gt=0, le=10000, max_digits=10, decimal_places=2)
+    description: str = Field(default="", max_length=500)
+
+    @field_validator("year")
+    @classmethod
+    def _year(cls, v: int) -> int:
+        if v > date.today().year + 1:
+            raise ValueError("Rok produkcji nie może być z przyszłości.")
+        return v
+
+    @field_validator("registration_number", mode="before")
+    @classmethod
+    def _registration(cls, v: Any) -> Any:
+        if isinstance(v, str):
+            v = v.replace(" ", "").upper()
+            if not REGISTRATION_RE.match(v) or len(v) > 8:
+                raise ValueError("Podaj poprawny numer rejestracyjny (np. KR12345).")
+        return v

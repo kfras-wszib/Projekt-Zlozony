@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% from "_macros.html" import field, select %}
+{% block title %}Nowy samochód{% endblock %}
+{% block content %}
+<p><a href="/admin/cars">← Wróć do floty</a></p>
+<section class="card">
+  <h1>Nowy samochód</h1>
+  <form method="post" action="/admin/cars/new" novalidate class="form-grid">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    {{ field("brand", "Marka", form, errors) }}
+    {{ field("model", "Model", form, errors) }}
+    {{ field("year", "Rok produkcji", form, errors, "number", attrs='min="1990"') }}
+    {{ field("registration_number", "Numer rejestracyjny", form, errors, attrs='placeholder="KR12345"') }}
+    {{ select("category", "Kategoria", CarCategory, form, errors) }}
+    {{ select("transmission", "Skrzynia biegów", Transmission, form, errors) }}
+    {{ select("fuel_type", "Paliwo", FuelType, form, errors) }}
+    {{ field("seats", "Liczba miejsc", form, errors, "number", attrs='min="2" max="9"') }}
+    {{ field("daily_price", "Cena za dobę (zł)", form, errors, "number", attrs='min="1" step="0.01"') }}
+    <div class="field wide{% if errors.get('description') %} invalid{% endif %}">
+      <label for="f-description">Opis</label>
+      <textarea id="f-description" name="description" maxlength="500" rows="3">{{ form.get('description','') or '' }}</textarea>
+      {% if errors.get('description') %}<p class="err">{{ errors.description }}</p>{% endif %}
+    </div>
+    <div class="wide"><button type="submit" class="btn">Zapisz</button></div>
+  </form>
+</section>
+{% endblock %}

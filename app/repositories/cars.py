@@ -26,6 +26,21 @@ class CarRepository:
     def get(self, car_id: int) -> Car | None:
         return self.session.get(Car, car_id)
 
+    def get_by_registration(self, registration_number: str) -> Car | None:
+        return self.session.scalar(
+            select(Car).where(Car.registration_number == registration_number)
+        )
+
+    def list_all(self) -> list[Car]:
+        """Cała flota posortowana po marce i modelu (widok pracownika, US-08)."""
+        stmt = select(Car).order_by(Car.brand.asc(), Car.model.asc(), Car.id)
+        return list(self.session.scalars(stmt))
+
+    def add(self, car: Car) -> Car:
+        self.session.add(car)
+        self.session.flush()
+        return car
+
     def search_available(self, filters: CarFilters) -> list[Car]:
         """Auta ze statusem „Dostępny” spełniające wszystkie podane kryteria."""
         query = select(Car).where(Car.status == CarStatus.AVAILABLE)

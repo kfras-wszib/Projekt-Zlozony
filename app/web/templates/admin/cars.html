@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% from "_macros.html" import status_badge %}
+{% block title %}Flota{% endblock %}
+{% block content %}
+<div class="row-between"><h1>Flota</h1><a class="btn" href="/admin/cars/new">+ Dodaj samochód</a></div>
+{% if cars %}
+<div class="table-wrap">
+<table>
+  <caption class="sr-only">Lista samochodów floty</caption>
+  <thead><tr><th>Samochód</th><th>Rejestracja</th><th>Kategoria</th><th>Cena/doba</th><th>Status</th></tr></thead>
+  <tbody>
+  {% for car in cars %}
+    <tr>
+      <td>{{ car.display_name }}</td>
+      <td>{{ car.registration_number }}</td>
+      <td>{{ label(car.category) }}</td>
+      <td>{{ car.daily_price|pln }}</td>
+      <td>{{ status_badge(car.status) }}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% else %}
+<section class="card"><p>Flota jest pusta. Dodaj pierwszy samochód.</p></section>
+{% endif %}
+{% endblock %}
